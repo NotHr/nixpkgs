@@ -22,7 +22,7 @@
   nix-update-script,
 }:
 let
-  version = "1.7.27";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "ente";
@@ -35,7 +35,7 @@ let
     ];
 
     tag = "photos-desktop-v${version}";
-    hash = "sha256-H6ac1xcoQsxftREukIHpcYc8lFxnvmyxS9xNcr8H3/U=";
+    hash = "sha256-Px7R+Eya97YbmPJPp5PMCqW+vrpjlcqIKTv5bzVkHyQ=";
   };
 
   electron = electron_43;
@@ -50,14 +50,14 @@ let
     inherit src;
     name = "ente-desktop-web-cargo-deps";
     sourceRoot = "${src.name}/rust";
-    hash = "sha256-RWemVZmH/NAQ+yDv2jwLhpHZpcp8BK3lZ4GjHMVLGLA=";
+    hash = "sha256-fc3R66M8XC6qsyASxtdlTGC4gsVBsIc4ddAUM4K1AJI=";
   };
 
   webNpmDeps = fetchNpmDeps {
     inherit src;
     name = "ente-desktop-web-npm-deps";
     sourceRoot = "${src.name}/web";
-    hash = "sha256-iSqxANhb/DC/57Ltw4F9YKjTlJaAeZG3K4NrUN/+omA=";
+    hash = "sha256-PpXjKfh8nARayd26RhNtAvjZ8x7pZ7cT+QfjPTlcXiU=";
   };
 
   webApp =
@@ -80,7 +80,7 @@ buildNpmPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/desktop";
 
-  npmDepsHash = "sha256-qhimZHLD6mTUomZylLCyWWwPPi/m0VgjkMXGu2Wdkis=";
+  npmDepsHash = "sha256-cMTBXQaTN0UzhRgpIxjQ/MfRB3Z9MSbtmoK50fSC7z0=";
 
   nativeBuildInputs = [
     imagemagick
